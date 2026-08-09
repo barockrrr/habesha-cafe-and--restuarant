@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habesha Buna – Premium Ethiopian Restaurant & Café</title>
+  <meta name="description" content="Habesha Buna — modern Ethiopian restaurant & café. Traditional dishes, fresh-roasted coffee, reservations and online ordering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ===== AMBIENT VIDEO BACKGROUND ===== -->
+  <video id="bg-video" muted loop playsinline autoplay preload="none">
+    <source src="/videos/burger-360.mp4" type="video/mp4" />
+  </video>
+  <div id="bg-overlay"></div>
+  <div class="mouse-trail hidden"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header id="siteHeader">
+    <div class="container header-inner">
+      <div class="logo"><i class="fa-solid fa-mug-hot"></i> Habesha Buna</div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+         
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#order">Order</a></li>
+          <li><a href="#reservation">Reserve</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex; align-items:center; gap:0.8rem;">
+        <a href="#reservation" class="btn btn-sm" style="letter-spacing:0.12em;">Book</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content reveal-left">
+          <div class="eyebrow-tag">// EST. 2014 — ADDIS ABABA</div>
+          <h1>Taste the <i>Soul</i> of Ethiopia</h1>
+          <div class="amharic typing-text" data-text="ቡና ፍቅር ነው">ቡና ፍቅር ነው</div>
+          <p>Slow-roasted coffee, hand-stacked injera, and recipes passed down for generations — served in a space built for the modern table.</p>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <a href="#order" class="btn">Order Now</a>
+            <a href="#reservation" class="btn btn-outline">Reserve a Table</a>
+          </div>
+        </div>
+        <div class="hero-image reveal-right">
+          <img src="/images/hero/home.webp" alt="Habesha Buna signature spread" />
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <div class="mouse"></div>
+        <span style="font-size:0.7rem; letter-spacing:0.2em; opacity:0.6;">SCROLL</span>
+      </div>
+    </section>
+
+    <!-- ===== 3D SCROLL SHOWCASE (burger, scroll-scrubbed) ===== -->
+    <section class="scroll-showcase" id="showcase">
+      <div class="pin">
+        <video id="scVideo" muted playsinline preload="auto">
+          <source src="/videos/burger-360.mp4" type="video/mp4" />
+        </video>
+        <div class="shade"></div>
+
+        <!-- HUD frame -->
+        <span class="sc-corner tl"></span>
+        <span class="sc-corner tr"></span>
+        <span class="sc-corner bl"></span>
+        <span class="sc-corner br"></span>
+
+        <div class="sc-live"><span class="dot"></span>LIVE RENDER</div>
+        <div class="sc-country">TRADITION <span>×</span> CRAFT</div>
+
+        <div class="sc-stage" data-stage="0">
+          <div class="sc-eyebrow">// 01 — SLOW-STACKED</div>
+          <h2 class="sc-title">Every Angle.<br>Every Layer.</h2>
+          <div class="sc-spec">TEMP <b>220°C</b> · SEAR TIME <b>3.5 MIN</b></div>
+        </div>
+
+        <div class="sc-stage" data-stage="1">
+          <div class="sc-eyebrow">// 02 — BUILD SEQUENCE</div>
+          <h2 class="sc-title">Watch It Come Together</h2>
+          <p class="sc-sub">Keep scrolling — the render rotates in sync with you.</p>
+        </div>
+
+        <div class="sc-stage" data-stage="2">
+          <div class="sc-eyebrow">// 03 — READY</div>
+          <h2 class="sc-title">Now Yours To Order</h2>
+          <p class="sc-sub">Same craft, on the menu today.</p>
+          <a href="#order" class="btn">Order Now</a>
+        </div>
+
+        <div class="sc-scrollhint" id="scHint">
+          <span>Scroll</span>
+          <div class="bar"></div>
+        </div>
+
+        <!-- bottom ruler / scroll playhead -->
+        <div class="sc-ruler">
+          <div class="sc-ruler-track"><div class="sc-ruler-fill" id="scRulerFill"></div></div>
+          <div class="sc-ruler-readout"><span id="scStageLabel">01</span> / 03 &nbsp;·&nbsp; <span id="scPct">00%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid spec-strip">
+          <div class="stat-item reveal">
+            <div class="counter-number" data-target="12">0</div>
+            <div class="counter-label">Years of Flavor</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="counter-number" data-target="45">0</div>
+            <div class="counter-label">Signature Dishes</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="counter-number" data-target="8500">0</div>
+            <div class="counter-label">Happy Guests</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="counter-number" data-target="4.9">0</div>
+            <div class="counter-label">Average Rating</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MENU ===== -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow-tag" style="text-align:center;">// THE MENU</div>
+          <h2>Our Menu</h2>
+          <p>Traditional recipes, honest ingredients, made fresh every day.</p>
+        </div>
+        <div class="menu-tabs reveal">
+          <button data-category="all" class="active">All</button>
+          <button data-category="traditional">Traditional</button>
+          <button data-category="breakfast">Breakfast</button>
+          <button data-category="drinks">Drinks</button>
+          <button data-category="pastries">Pastries</button>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <img class="reveal-left" src="/images/hero/home.webp" alt="Inside Habesha Buna" />
+          <div class="about-text reveal-right">
+            <div class="eyebrow-tag">// SINCE 2014</div>
+            <h2>A Table Rooted in Tradition</h2>
+            <p>Habesha Buna started as a single coffee pot shared between friends. Today it's a full table — but the ceremony hasn't changed: everything is made from scratch, injera fermented slowly, coffee roasted in-house, and every guest welcomed like family.</p>
+            <p>Whether you're here for a quick espresso or a full Doro Wat feast, we cook the way our grandmothers taught us — just with better chairs.</p>
+            <a href="#reservation" class="btn btn-outline">Book Your Visit</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>From Our Table</h2>
+          <p>A glimpse of what's coming out of the kitchen.</p>
+        </div>
+        <div class="gallery-grid reveal">
+          <img src="/images/menu/doro-wat.webp" alt="Doro Wat" loading="lazy" />
+          <img src="/images/menu/kitfo.webp" alt="Kitfo" loading="lazy" />
+          <img src="/images/menu/ethiopian-coffee.webp" alt="Ethiopian coffee ceremony" loading="lazy" />
+          <img src="/images/menu/sambusa.webp" alt="Sambusa" loading="lazy" />
+          <img src="/images/menu/tibs.webp" alt="Tibs" loading="lazy" />
+          <img src="/images/menu/honey-cake.webp" alt="Honey cake" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ORDER / CART ===== -->
+    <section class="order-section" id="order">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Order Online</h2>
+          <p>Add items from the menu above, then check out below.</p>
+        </div>
+        <div class="order-grid">
+          <div class="order-info reveal-left">
+            <h3><i class="fa-solid fa-truck"></i> Delivery</h3>
+            <p>30–45 min · citywide delivery available</p>
+            <h3><i class="fa-solid fa-store"></i> Pickup</h3>
+            <p>Ready in 15–20 min, skip the line</p>
+            <h3><i class="fa-solid fa-clock"></i> Hours</h3>
+            <p>Mon–Sun · 7:00 AM – 10:00 PM</p>
+          </div>
+          <div class="cart-section reveal-right" id="cartSection">
+            <h3><i class="fa-solid fa-cart-shopping"></i> Your Cart</h3>
+            <div id="cartItems"><div class="cart-empty">Your cart is empty — add something delicious.</div></div>
+            <div class="cart-total" id="cartTotal">Total: ETB 0</div>
+            <button class="btn" id="checkoutBtn" disabled>Checkout</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RESERVATION / CONTACT ===== -->
+    <section class="contact-section" id="reservation">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Reserve a Table</h2>
+          <p>We'll send a confirmation straight to your inbox.</p>
+        </div>
+        <div class="contact-wrapper">
+          <div class="contact-info reveal-left">
+            <div class="item"><i class="fa-solid fa-location-dot"></i> <span>Bole Road, Addis Ababa, Ethiopia</span></div>
+            <div class="item"><i class="fa-solid fa-phone"></i> <span>+251 91 234 5678</span></div>
+            <div class="item"><i class="fa-solid fa-envelope"></i> <span>hello@habeshabuna.com</span></div>
+            <div class="item"><i class="fa-solid fa-clock"></i> <span>Mon–Sun · 7:00 AM – 10:00 PM</span></div>
+          </div>
+          <form class="contact-form reveal-right" id="reservationForm">
+            <input type="text" id="name" placeholder="Full name *" required />
+            <input type="email" id="email" placeholder="Email *" required />
+            <input type="tel" id="phone" placeholder="Phone" />
+            <input type="date" id="date" required />
+            <input type="time" id="time" required />
+            <input type="number" id="guests" min="1" max="20" placeholder="Guests *" required />
+            <textarea id="message" placeholder="Anything we should know? (allergies, occasion, seating...)"></textarea>
+            <button type="submit" class="btn">Confirm Reservation</button>
+            <div id="form-feedback"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== CHECKOUT MODAL ===== -->
+  <div class="modal" id="orderModal">
+    <div class="modal-content">
+      <button class="modal-close" id="orderModalClose" aria-label="Close">&times;</button>
+      <h2>Checkout</h2>
+      <form id="checkoutForm">
+        <input type="text" id="orderName" placeholder="Full name *" required />
+        <input type="email" id="orderEmail" placeholder="Email *" required />
+        <input type="tel" id="orderPhone" placeholder="Phone" />
+        <input type="text" id="orderAddress" placeholder="Delivery address (leave blank for pickup)" />
+        <select id="orderPayment">
+          <option value="cash">Cash on delivery/pickup</option>
+          <option value="card">Card on delivery/pickup</option>
+        </select>
+        <button type="submit" class="btn">Place Order</button>
+        <div id="order-feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="social-links">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+      <p>&copy; <span id="year"></span> Habesha Buna. All rights reserved.</p>
+      <small>Made with injera, coffee, and a lot of patience.</small>
+      <a href="/admin.html" class="admin-link">admin</a>
+    </div>
+  </footer>
+
+  <button id="scrollTop" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="/js/particles.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/showcase.js"></script>
+  <script src="/js/cart.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

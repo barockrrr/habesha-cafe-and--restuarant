@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habesha Buna – Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    /* Dashboard – Video Background */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0f0c0a;
+      color: #f0ece6;
+      padding: 20px;
+      font-family: 'Inter', sans-serif;
+      /* Fallback gradient */
+      background: linear-gradient(-45deg, #0f0c0a, #1a1410, #2a1f18, #1a1410);
+      background-size: 400% 400%;
+      animation: gradientBG 20s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -5;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+    #bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -4;
+      background: rgba(15, 12, 10, 0.5);
+      pointer-events: none;
+    }
+    body::before,
+    body::after {
+      display: none !important;
+    }
+
+    .admin-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .admin-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .admin-header h1 span {
+      background: linear-gradient(135deg, #c9a84c, #f0d68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .admin-header .logout-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 0.6rem 1.5rem;
+      color: #f0ece6;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .admin-header .logout-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #c9a84c;
+      color: #c9a84c;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-card .number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #c9a84c, #f0d68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-card .label {
+      font-size: 0.9rem;
+      opacity: 0.5;
+      margin-top: 0.2rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 0.5rem;
+    }
+
+    .admin-tabs button {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.4);
+      padding: 0.6rem 1.5rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .admin-tabs button:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: #f0ece6;
+    }
+
+    .admin-tabs button.active {
+      background: rgba(255, 255, 255, 0.06);
+      color: #c9a84c;
+    }
+
+    .table-container {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 1.5rem;
+      overflow-x: auto;
+    }
+
+    .table-container h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    th {
+      text-align: left;
+      padding: 0.8rem 0.5rem;
+      color: rgba(255, 255, 255, 0.4);
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    td {
+      padding: 0.8rem 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status-badge.confirmed,
+    .status-badge.received {
+      background: rgba(26, 110, 58, 0.2);
+      color: #2ecc71;
+    }
+
+    .status-badge.preparing {
+      background: rgba(201, 168, 76, 0.2);
+      color: #c9a84c;
+    }
+
+    .status-badge.ready {
+      background: rgba(52, 152, 219, 0.2);
+      color: #3498db;
+    }
+
+    .status-badge.delivered,
+    .status-badge.completed {
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .status-badge.cancelled,
+    .status-badge.no-show {
+      background: rgba(231, 76, 60, 0.2);
+      color: #e74c3c;
+    }
+
+    .status-select {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 0.3rem 0.6rem;
+      color: #f0ece6;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .status-select:focus {
+      outline: none;
+      border-color: #c9a84c;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      opacity: 0.5;
+    }
+
+    .loading i {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .admin-header h1 { font-size: 1.6rem; }
+      .stat-card .number { font-size: 2rem; }
+      table { font-size: 0.8rem; }
+      .admin-tabs button { padding: 0.4rem 1rem; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== VIDEO BACKGROUND (SAME AS MAIN SITE) ===== -->
+  <video
+    id="bg-video"
+    muted
+    playsinline
+    preload="metadata"
+    poster="/videos/burger-poster.jpg"
+  >
+    <source src="/videos/burger-360.mp4" type="video/mp4" />
+  </video>
+  <div id="bg-overlay"></div>
+
+  <div class="admin-container">
+
+    <!-- Header -->
+    <div class="admin-header">
+      <h1>🛎️ <span>Habesha Buna</span> — Admin</h1>
+      <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="number" id="totalOrders">0</div>
+        <div class="label">Total Orders</div>
+      </div>
+      <div class="stat-card">
+        <div class="number" id="totalRevenue">0</div>
+        <div class="label">Revenue (ETB)</div>
+      </div>
+      <div class="stat-card">
+        <div class="number" id="totalReservations">0</div>
+        <div class="label">Total Reservations</div>
+      </div>
+      <div class="stat-card">
+        <div class="number" id="pendingOrders">0</div>
+        <div class="label">Pending Orders</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="admin-tabs" id="adminTabs">
+      <button class="active" data-tab="orders">📦 Orders</button>
+      <button data-tab="reservations">📅 Reservations</button>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="table-container" id="ordersTab">
+      <h2>📦 Orders</h2>
+      <div id="ordersTableBody">
+        <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading orders...</div>
+      </div>
+    </div>
+
+    <!-- Reservations Table -->
+    <div class="table-container" id="reservationsTab" style="display:none;">
+      <h2>📅 Reservations</h2>
+      <div id="reservationsTableBody">
+        <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading reservations...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ----- Video mouse control (same as main site) -----
+    (function() {
+      const video = document.getElementById('bg-video');
+      if (!video) return;
+      let isReady = false;
+      video.addEventListener('loadedmetadata', function() {
+        isReady = true;
+        video.pause();
+        video.currentTime = 0;
+        document.body.style.background = 'transparent';
+        document.body.style.animation = 'none';
+      });
+      video.addEventListener('play', function() { video.pause(); });
+      function updateVideoFromMouse(clientX) {
+        if (!isReady || !video.duration) return;
+        const x = clientX / window.innerWidth;
+        const clamped = Math.min(1, Math.max(0, x));
+        video.currentTime = clamped * video.duration;
+      }
+      document.addEventListener('mousemove', function(e) {
+        updateVideoFromMouse(e.clientX);
+      });
+      document.addEventListener('touchmove', function(e) {
+        if (e.touches[0]) {
+          updateVideoFromMouse(e.touches[0].clientX);
+        }
+      }, { passive: true });
+      setTimeout(function() {
+        if (isReady) { video.currentTime = video.duration / 2; }
+      }, 500);
+    })();
+
+    // ===== ADMIN LOGIC =====
+    let adminToken = localStorage.getItem('adminToken') || '';
+    let orders = [];
+    let reservations = [];
+
+    const logoutBtn = document.getElementById('logoutBtn');
+    const ordersTab = document.getElementById('ordersTab');
+    const reservationsTab = document.getElementById('reservationsTab');
+    const ordersTableBody = document.getElementById('ordersTableBody');
+    const reservationsTableBody = document.getElementById('reservationsTableBody');
+
+    const totalOrdersEl = document.getElementById('totalOrders');
+    const totalRevenueEl = document.getElementById('totalRevenue');
+    const totalReservationsEl = document.getElementById('totalReservations');
+    const pendingOrdersEl = document.getElementById('pendingOrders');
+
+    const API_BASE = '/api';
+
+    async function apiFetch(endpoint, options = {}) {
+      const headers = {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${adminToken}`,
+        ...(options.headers || {})
+      };
+      const response = await fetch(`${API_BASE}${endpoint}`, { ...options, headers });
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}));
+        throw new Error(error.error || `Request failed: ${response.status}`);
+      }
+      return response.json();
+    }
+
+    // Check auth
+    if (!adminToken) {
+      window.location.href = '/admin.html';
+    }
+
+    async function loadDashboard() {
+      try {
+        const stats = await apiFetch('/admin/stats');
+        totalOrdersEl.textContent = stats.totalOrders || 0;
+        totalRevenueEl.textContent = (stats.totalRevenue || 0).toLocaleString();
+        totalReservationsEl.textContent = stats.totalReservations || 0;
+        const pending = (stats.statusCounts?.received || 0) + (stats.statusCounts?.preparing || 0);
+        pendingOrdersEl.textContent = pending || 0;
+
+        orders = await apiFetch('/orders');
+        renderOrders(orders);
+
+        reservations = await apiFetch('/reservations');
+        renderReservations(reservations);
+
+      } catch (error) {
+        console.error('Error loading dashboard:', error);
+        if (error.message.includes('Unauthorized')) {
+          localStorage.removeItem('adminToken');
+          window.location.href = '/admin.html';
+        } else {
+          alert('Error loading data: ' + error.message);
+        }
+      }
+    }
+
+    function renderOrders(ordersData) {
+      if (!ordersData || ordersData.length === 0) {
+        ordersTableBody.innerHTML = `<div style="text-align:center;padding:2rem;opacity:0.4;"><i class="fas fa-box" style="font-size:2rem;display:block;margin-bottom:0.5rem;"></i>No orders yet.</div>`;
+        return;
+      }
+      let html = `<table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Date</th></tr></thead><tbody>`;
+      ordersData.forEach(order => {
+        const itemsSummary = order.items.map(i => `${i.quantity}x ${i.name}`).join(', ');
+        const statusOptions = ['received', 'preparing', 'ready', 'delivered', 'cancelled'];
+        const statusOptionsHtml = statusOptions.map(s => `<option value="${s}" ${order.status === s ? 'selected' : ''}>${s}</option>`).join('');
+        html += `<tr><td><code style="font-size:0.75rem;">${order.id}</code></td><td><strong>${order.customer.name}</strong><br><span style="font-size:0.75rem;opacity:0.5;">${order.customer.email}</span></td><td style="max-width:150px;word-break:break-word;">${itemsSummary}</td><td><strong>ETB ${order.total.toLocaleString()}</strong></td><td><span style="font-size:0.75rem;opacity:0.5;">${order.paymentMethod || 'cash'}</span></td><td><select class="status-select" data-order-id="${order.id}" data-current-status="${order.status}">${statusOptionsHtml}</select></td><td style="font-size:0.75rem;opacity:0.5;">${new Date(order.createdAt).toLocaleDateString()}</td></tr>`;
+      });
+      html += '</tbody></table>';
+      ordersTableBody.innerHTML = html;
+
+      document.querySelectorAll('.status-select').forEach(select => {
+        select.addEventListener('change', async (e) => {
+          const orderId = select.dataset.orderId;
+          const newStatus = select.value;
+          try {
+            await apiFetch(`/orders/${orderId}`, { method: 'PUT', body: JSON.stringify({ status: newStatus }) });
+            loadDashboard();
+          } catch (error) {
+            console.error('Error updating order status:', error);
+            alert('Failed to update order status.');
+            select.value = select.dataset.currentStatus;
+          }
+        });
+      });
+    }
+
+    function renderReservations(reservationsData) {
+      if (!reservationsData || reservationsData.length === 0) {
+        reservationsTableBody.innerHTML = `<div style="text-align:center;padding:2rem;opacity:0.4;"><i class="fas fa-calendar" style="font-size:2rem;display:block;margin-bottom:0.5rem;"></i>No reservations yet.</div>`;
+        return;
+      }
+      let html = `<table><thead><tr><th>Reservation ID</th><th>Customer</th><th>Date & Time</th><th>Guests</th><th>Status</th><th>Date</th></tr></thead><tbody>`;
+      reservationsData.forEach(res => {
+        html += `<tr><td><code style="font-size:0.75rem;">${res.id}</code></td><td><strong>${res.name}</strong><br><span style="font-size:0.75rem;opacity:0.5;">${res.email}</span></td><td><strong>${res.date}</strong><br><span style="font-size:0.75rem;opacity:0.5;">${res.time}</span></td><td>${res.guests}</td><td><span class="status-badge ${res.status || 'confirmed'}">${res.status || 'confirmed'}</span></td><td style="font-size:0.75rem;opacity:0.5;">${new Date(res.createdAt).toLocaleDateString()}</td></tr>`;
+      });
+      html += '</tbody></table>';
+      reservationsTableBody.innerHTML = html;
+    }
+
+    document.querySelectorAll('.admin-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        if (tab === 'orders') { ordersTab.style.display = 'block'; reservationsTab.style.display = 'none'; }
+        else { ordersTab.style.display = 'none'; reservationsTab.style.display = 'block'; }
+      });
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('adminToken');
+      window.location.href = '/admin.html';
+    });
+
+    // Auto-refresh every 30 seconds
+    let refreshInterval = setInterval(() => { loadDashboard(); }, 30000);
+
+    // Load dashboard
+    loadDashboard();
+  </script>
+
+</body>
+</html>
